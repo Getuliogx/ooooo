@@ -1,0 +1,26 @@
+name: Build GSM
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/ps2homebrew/ps2homebrew:main
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build (make release)
+        run: make release
+
+      - name: Show result
+        run: ls -l GSM.ELF
+
+      - name: Upload GSM.ELF
+        uses: actions/upload-artifact@v4
+        with:
+          name: GSM
+          path: GSM.ELF
