@@ -30,6 +30,7 @@
 
 #include "timer.h"
 #include "pad.h"
+#include "bootdbg.h"
 
 #define TITLE			"Graphics Synthesizer Mode Selector"
 #define VERSION			"0.38"
@@ -611,7 +612,12 @@ int main(void)
 	//----------------------------------------------------------------------------
 	//---------- Start of coding stuff ----------
 
+#ifdef BOOT_DEBUG
+	init_scr();
+#endif
+	BDBG("GSM boot: start\n");
 	DeInitGSM();
+	BDBG("DeInitGSM ok\n");
 
 	// Init SIF RPC
 	SifInitRpc(0);
@@ -619,19 +625,23 @@ int main(void)
 	// NB: NULL is specified as an argument to SifIopReset() because it's best for all console models (SCPH-10000 and SCPH-15000 lack rom0:EELOADCNF)
 	while(!SifIopReset(NULL, 0)){};
 	while(!SifIopSync()){};
+	BDBG("IOP reset ok\n");
 	// Init SIF RPC and LOADFILE service: Needed for loading IOP modules properly
 	SifInitRpc(0);
 	SifLoadFileInit();
 	// Apply Sbv patches
 	sbv_patch_enable_lmb();
 	sbv_patch_disable_prefix_check();
+	BDBG("sbv patches ok\n");
 	// Load modules
 	LoadModules();
+	BDBG("rom modules ok\n");
 
 	TimerInit();
 	Timer();
 	setupDS3usb(); //PS3 (DualShock 3) pad over USB, same module used by OPL
 	setupPad();
+	BDBG("setupPad ok - starting GS\n");
 	TimerInit();
 	Timer();
 

@@ -14,9 +14,9 @@
 
 #define MAX_PATH 1025
 
-extern u8 *loader_elf;
+extern u8 loader_elf[];
 extern int size_loader_elf;
-extern u8 *fakehost_irx;
+extern u8 fakehost_irx[];
 extern int size_fakehost_irx;
 
 // ELF-loading stuff
@@ -358,7 +358,7 @@ void RunLoaderElf(char *filename, char *party)
 	}
 
 /* NB: LOADER.ELF is embedded  */
-	boot_elf = (u8 *)&loader_elf;
+	boot_elf = (u8 *)loader_elf;
 	eh = (elf_header_t *)boot_elf;
 	if (_lw((u32)&eh->ident) != ELF_MAGIC)
 		while (1);

@@ -4,6 +4,7 @@
 
 #include "pad.h"
 #include "timer.h"
+#include "bootdbg.h"
 #include <string.h>
 #include <loadfile.h>
 #include <libds34usb.h>
@@ -165,15 +166,25 @@ void setupDS3usb(void)
 	int ds3pads = 1; //only one pad enabled (port 0)
 
 	ds3usb_ready = 0;
+#ifdef NO_DS3USB
+	BDBG("DS3 USB disabled in this build\n");
+	return;
+#endif
 	ds34usb_deinit();
 
+	BDBG("loading usbd...\n");
 	id = SifExecModuleBuffer(&usbd_irx, size_usbd_irx, 0, NULL, &ret);
+	BDBG("usbd id=%d ret=%d\n", id, ret);
 	if(id < 0) return;
+	BDBG("loading ds34usb...\n");
 	id = SifExecModuleBuffer(&ds34usb_irx, size_ds34usb_irx, 4, (char *)&ds3pads, &ret);
+	BDBG("ds34usb id=%d ret=%d\n", id, ret);
 	if(id < 0) return;
 
+	BDBG("ds34usb_init...\n");
 	if(ds34usb_init())
 		ds3usb_ready = 1;
+	BDBG("ds34usb_init done, ready=%d\n", ds3usb_ready);
 }
 //---------------------------------------------------------------------------
 void endDS3usb(void)

@@ -9,7 +9,7 @@ EE_OBJS += timer.o pad.o
 EE_OBJS += usbd.o ds34usb.o libds34usb.o
 EE_INCS += -Imodules/ds34usb/ee
 # Current PS2SDK (newlib port): allow direct use of fio/fileXio headers
-EE_CFLAGS += -DNEWLIB_PORT_AWARE
+EE_CFLAGS += -DNEWLIB_PORT_AWARE $(EXTRA_DEFS)
 	
 EE_INCS +=  -I$(PS2SDK)/ee/include -I$(PS2SDK)/ports/include -I$(GSKIT)/include -I$(GSKIT)/ee/dma/include -I$(GSKIT)/ee/gs/include -I$(GSKIT)/ee/toolkit/include
 
